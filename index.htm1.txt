@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گروه مشاوره تحصیلی اکمان | مدیریت دکتر امیررضا دژبرد</title>
+    
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1350&q=80" fetchpriority="high">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap" rel="stylesheet">
+    <!-- آیکون‌های فونت‌آوسام -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0f172a;
+            --darker: #020617;
+            --white: #ffffff;
+            --gray: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+        body { background-color: var(--darker); color: var(--white); line-height: 1.8; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Header */
+        header {
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding: 10px 0;
+        }
+        .nav-container { width: 90%; max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--gold); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .logo img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+        nav { display: flex; }
+        nav a { color: var(--white); text-decoration: none; margin-right: 20px; font-size: 0.9rem; transition: 0.3s; opacity: 0.8; }
+        nav a:hover { opacity: 1; color: var(--gold); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(2,6,23,0.7), var(--darker)), 
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            padding: 0 20px;
+        }
+        .hero-content h1 { font-size: clamp(2rem, 8vw, 3.5rem); background: linear-gradient(to right, #fff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+        .hero-content p { font-size: clamp(1rem, 4vw, 1.4rem); color: #cbd5e1; margin-bottom: 35px; }
+        .cta-btn { padding: 12px 35px; background: var(--gold); color: var(--darker); text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; display: inline-block; }
+        .cta-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3); }
+
+        /* Section Layout */
+        section { padding: 100px 0; }
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 15px; color: var(--gold); }
+        .section-subtitle { text-align: center; color: var(--gray); margin-bottom: 50px; }
+
+        /* About Section */
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; }
+        .about-img img { width: 100%; max-height: 450px; object-fit: cover; border-radius: 20px; border: 2px solid var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .about-text h2 { font-size: 2rem; color: var(--gold); margin-bottom: 20px; }
+        .about-text p { color: #cbd5e1; margin-bottom: 15px; font-size: 1rem; }
+
+        /* Services Section */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card {
+            background: var(--glass); padding: 40px 25px; border-radius: 20px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.1); transition: 0.4s; height: 100%;
+        }
+        .card i { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; }
+        .card:hover { border-color: var(--gold); transform: translateY(-10px); background: rgba(255,255,255,0.08); }
+        .card h3 { color: var(--gold); margin-bottom: 15px; font-size: 1.3rem; }
+        .card p { color: var(--gray); font-size: 0.9rem; }
+
+        /* Contact Section */
+        .contact-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .contact-form { background: var(--glass); padding: 40px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--gold); font-size: 0.9rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(2, 6, 23, 0.5); color: white; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+        .submit-btn { width: 100%; padding: 12px; background: var(--gold); border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .submit-btn:hover { background: #b8962d; }
+
+        .contact-info-card { text-align: right; padding: 20px; }
+        .info-item { margin-bottom: 25px; font-size: 1.1rem; }
+        .info-item i { color: var(--gold); margin-left: 15px; width: 25px; }
+        .address-text { display: block; color: var(--gray); font-size: 0.9rem; margin-top: 5px; }
+
+        /* Footer */
+        footer { padding: 40px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); color: var(--gray); font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            nav { margin-top: 10px; }
+            nav a { margin: 0 5px; font-size: 0.8rem; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="#" class="logo">
+            <img src="doctor.webp" alt="دکتر امیررضا دژبرد">
+            <span>اکمان</span>
+        </a>
+        <nav>
+            <a href="#">خانه</a>
+            <a href="#about">دکتر دژبرد</a>
+            <a href="#services">خدمات</a>
+            <a href="#contact">تماس</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content" data-aos="fade-up">
+        <h1>گروه مشاوره تحصیلی اکمان</h1>
+        <p>طراحی استراتژی‌های برتر برای موفقیت در امتحانات نهایی و کنکور</p>
+        <a href="#contact" class="cta-btn">مشاوره رایگان اولیه</a>
+    </div>
+</section>
+
+<section class="container" id="about">
+    <div class="about-grid">
+        <div class="about-img" data-aos="fade-left">
+            <!-- عکس واقعی دکتر امیررضا دژبرد -->
+            <img src="doctor.webp" alt="دکتر امیررضا دژبرد">
+        </div>
+        <div class="about-text" data-aos="fade-right">
+            <h2>دکتر امیررضا دژبرد</h2>
+            <p>مدیر و بنیان‌گذار گروه مشاوره تحصیلی اکمان، متخصص در حوزه هدایت تحصیلی و استراتژی‌های موفقیت در آزمون‌های سراسری.</p>
+            <p>با سال‌ها تجربه در حوزه آموزش و مشاوره، دکتر دژبرد به دانش‌آموزان کمک می‌کند تا با شناخت دقیق توانمندی‌های خود، از استرس کنکور رها شده و به سمت رشته‌های برتر دانشگاهی حرکت کنند.</p>
+            <p><strong>هدف ما در اکمان: تبدیل تلاش شما به نتیجه است.</strong></p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="services">
+    <h2 class="section-title" data-aos="fade-up">خدمات تخصصی ما</h2>
+    <p class="section-subtitle" data-aos="fade-up">خدماتی فراتر از یک برنامه‌ریزی ساده</p>
+    
+    <div class="services-grid">
+        <div class="card" data-aos="zoom-in" data-aos-delay="100">
+            <i class="fas fa-book-open"></i>
+            <h3>مدیریت امتحانات نهایی</h3>
+            <p>استراتژی‌های پاسخگویی به سوالات تشریحی و تستی، تمرکز بر دروس تخصصی و تضمین معدل بالا.</p>
+        </div>
+        <div class="card" data-aos="zoom-in" data-aos-delay="200">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>برنامه‌ریزی کنکور</h3>
+            <p>طراحی نقشه راه شخصی‌سازی شده بر اساس سطح علمی و اهداف تحصیلی هر دانش‌آموز.</p>
+        </div>
+        <div class="card" data-aos="zoom-in" data-aos-delay="300">
+            <i class="fas fa-compass"></i>
+            <h3>هدایت تحصیلی</h3>
+            <p>بررسی دقیق ظرفیت‌ها برای انتخاب دقیق‌ترین رشته دانشگاهی متناسب با استعداد شما.</p>
+        </div>
+        <div class="card" data-aos="zoom-in" data-aos-delay="400">
+            <i class="fas fa-brain"></i>
+            <h3>مهارت‌های خودسازی</h3>
+            <p>آموزش تکنیک‌های مدیریت استرس، افزایش تمرکز و مدیریت زمان جهت مقابله با فشار آزمون.</p>
+        </div>
+        <div class="card" data-aos="zoom-in" data-aos-delay="500">
+            <i class="fas fa-chart-line"></i>
+            <h3>تحلیل عملکرد</h3>
+            <p>بررسی دقیق نقاط قوت و ضعف در آزمون‌های دوره‌ای و اصلاح مسیر مطالعه به صورت علمی.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="contact">
+    <h2 class="section-title" data-aos="fade-up">ارتباط با ما</h2>
+    <p class="section-subtitle" data-aos="fade-up">برای دریافت مشاوره اختصاصی، اطلاعات خود را ارسال کنید</p>
+    
+    <div class="contact-wrapper">
+        <!-- Contact Form -->
+        <div class="contact-form" data-aos="fade-up">
+            <form action="#">
+                <div class="form-group">
+                    <label>نام و نام خانوادگی</label>
+                    <input type="text" placeholder="مثلاً: بردیا ..." required>
+                </div>
+                <div class="form-group">
+                    <label>شماره موبایل</label>
+                    <input type="tel" placeholder="0912XXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>پیام شما</label>
+                    <textarea rows="5" placeholder="در مورد سوال یا نیاز خود بنویسید..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">ارسال درخواست مشاوره</button>
+            </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <span>شماره تماس:</span> 09377843571
+            </div>
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>آدرس:</span>
+                <span class="address-text">اردبیل، ما بین ایستگاه سرعین و چهار راه حافظ پایین، پل آموزشگاه سبک نو</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <span>ایمیل:</span> info@ackman.ir
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 گروه مشاوره تحصیلی اکمان | مدیریت دکتر امیررضا دژبرد</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+</script>
+
+</body>
+</html>
